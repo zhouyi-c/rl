@@ -1,0 +1,15 @@
+﻿ppo_default:
+  algo: { name: PPO, framework: torch }
+  gamma: 0.99
+  lr: 3e-4
+  runners: { num_env_runners: 1, rollout_fragment_length: 128 }
+  learner: { use_learner_api: false, minibatch_size: 256, num_epochs: 1 }
+  resources: { num_gpus: 0 }
+
+ppo_fast_debug:
+  algo: { name: PPO, framework: torch }
+  gamma: 0.99
+  lr: 1e-3
+  runners: { num_env_runners: 1, rollout_fragment_length: 64 }
+  learner: { use_learner_api: false, minibatch_size: 128, num_epochs: 1 }
+  resources: { num_gpus: 0 }

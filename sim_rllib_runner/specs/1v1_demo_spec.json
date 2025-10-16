@@ -1,0 +1,58 @@
+﻿{
+  "schema_version": "1.0.0",
+
+  "observation_space": {
+    "type": "Dict",
+    "spaces": {
+      "ego": {
+        "type": "Box",
+        "names": ["spd_norm"],
+        "low":   [0.0],
+        "high":  [1.0]
+      },
+      "target_rel": {
+        "type": "Box",
+        "names": ["range_norm", "closure_norm", "bearing_sin", "bearing_cos", "elev_norm"],
+        "low":   [0.0,         0.0,            -1.0,         -1.0,         0.0],
+        "high":  [1.0,         1.0,             1.0,          1.0,         1.0]
+      },
+      "time": {
+        "type": "Box",
+        "low":  [0.0],
+        "high": [1.0]
+      }
+    }
+  },
+
+  "action_space": {
+    "type": "MultiDiscrete",
+    "names": ["heading_bin", "speed_bin"],
+    "nvec":  [5,             5],
+    "bin_maps": {
+      "heading_bin": { "center_deg": [-40, -20, 0, 20, 40] },
+      "speed_bin":   { "delta_mps":  [-60, -30, 0, 30, 60] }
+    }
+  },
+
+  "reward_spec": {
+    "type": "weighted_sum",
+    "terms": [
+      { "name": "success_close",        "weight": 50.0 },
+      { "name": "distance_delta",       "weight": 20.0 },
+      { "name": "step_penalty",         "weight": -0.1 }
+    ],
+    "clip": [-10, 60],
+    "params": {
+      "success_range_norm": 0.02
+    }
+  },
+
+  "training": {
+    "algo":   { "name": "PPO", "framework": "torch" },
+    "gamma":  0.99,
+    "lr":     0.0003,
+    "runners": { "num_env_runners": 1, "rollout_fragment_length": 128 },
+    "learner": { "use_learner_api": false, "minibatch_size": 256, "num_epochs": 1 },
+    "resources": { "num_gpus": 0 }
+  }
+}

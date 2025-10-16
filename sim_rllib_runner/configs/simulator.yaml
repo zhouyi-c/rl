@@ -1,0 +1,10 @@
+﻿constants:
+  R_max_km: 50
+  H_max_m: 15000
+  V_max_mps: 350
+  closure_min: -400
+  closure_max: 400
+envelope:
+  bvr_range_norm_min: 0.2
+  bvr_range_norm_max: 0.6
+  aspect_cos_norm_min: 0.5

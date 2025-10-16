@@ -1,0 +1,1 @@
+﻿pip install "ray[rllib]" torch "gymnasium[atari,accept-rom-license,mujoco]"
